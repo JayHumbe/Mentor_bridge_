@@ -15,24 +15,12 @@ export const ViewProvider = ({ children }) => {
   const { userRole } = useAuth();
   const [viewRole, setViewRole] = useState(null);
 
-  // Initialize viewRole from localStorage or default to userRole
+  // Always use actual userRole (ignore localStorage)
   useEffect(() => {
     if (userRole) {
-      const savedViewRole = localStorage.getItem('viewRole');
-      if (savedViewRole && (savedViewRole === 'student' || savedViewRole === 'alumni')) {
-        setViewRole(savedViewRole);
-      } else {
-        setViewRole(userRole);
-      }
+      setViewRole(userRole);
     }
   }, [userRole]);
-
-  // Save viewRole to localStorage when it changes
-  useEffect(() => {
-    if (viewRole) {
-      localStorage.setItem('viewRole', viewRole);
-    }
-  }, [viewRole]);
 
   const switchView = () => {
     const newViewRole = viewRole === 'student' ? 'alumni' : 'student';
