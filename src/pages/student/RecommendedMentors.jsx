@@ -105,13 +105,14 @@ const RecommendedMentors = () => {
           };
           
           // Calculate match scores
-          const mentorsWithScores = alumniData.map(mentor => {
+          const mentorsWithScores = alumniData.map((mentor, idx) => {
             const matchResult = calculateMatchScore(studentData, mentor);
+            const mentorName = mentor.title || 'Alumni';
             return {
               ...mentor,
               id: mentor.user_id,
-              name: mentor.title || 'Alumni',
-              image: `https://images.unsplash.com/photo-${Math.random() > 0.5 ? '1472099645785-5658abf4ff4e' : '1494790108755-2616b612b786'}?w=150&h=150&fit=crop&crop=face`,
+              name: mentorName,
+              image: `https://ui-avatars.com/api/?name=${encodeURIComponent(mentorName)}&background=random&size=150&bold=true`,
               rating: 4.8,
               sessions: Math.floor(Math.random() * 50) + 10,
               matchScore: matchResult.score,
